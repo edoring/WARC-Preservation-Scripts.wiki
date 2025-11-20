@@ -1,48 +1,117 @@
 # Step 1 – Download WARC Files
 
-**Goal of this step:**  
-Use the `1_Download-WARCs-ByCollection.ps1` script to download WARC files from an Archive-It collection to a folder on your computer.
-
-You do **not** need to know any command line. You will only:
-
-- Open a folder
-- Right-click on a script
-- Type information when asked
+**Purpose:**  
+Use the script `1_Download-WARCs-ByCollection.ps1` to download WARC files from a selected Archive-It collection. No technical experience is required.
 
 ---
 
-## What You Need Before Starting Step 1
+## Before You Start
 
-Make sure you have:
+You will need:
 
-1. The **WARC Preservation Toolkit** folder extracted on your computer  
-   (from the README instructions).
+1. Your **Archive-It email**
+2. Your **Archive-It API key**
+3. The **Archive-It collection ID** (a number)
+4. A folder where the downloaded WARC files will be saved  
+   - Example: `C:\Users\YourName\Documents\WARC_Downloads`
 
-2. Your **Archive-It credentials**:
-   - Archive-It email address  
-   - Archive-It API key  
+If this folder does not exist, create it before beginning:
 
-3. The **Archive-It collection ID** (a number that identifies the collection).
-
-4. A folder where you want to save the downloaded WARC files.  
-   - Example: `C:\Users\YourName\Documents\WARC_Downloads`  
-   - You can create this folder ahead of time:
-     - Open File Explorer  
-     - Go to Documents  
-     - Right-click → New → Folder → name it `WARC_Downloads`
+- Open File Explorer  
+- Navigate to Documents  
+- Right-click → **New > Folder**  
+- Name it: `WARC_Downloads`
 
 ---
 
-## Understanding Folder Paths (Very Important)
+## Understanding Folder Paths
 
-A “path” is the full address of a folder on your computer.
+A folder “path” is the full location of a folder on your computer.
 
-Example:
+Example: C:\Users\YourName\Documents\WARC_Downloads
 
-- If your Windows username is `jdoe`
-- And you created `WARC_Downloads` inside Documents
+To copy a folder path:
 
-The path might look like:
+1. Open the folder in File Explorer  
+2. Click once in the address bar at the top  
+3. Copy the highlighted text
 
-```text
-C:\Users\jdoe\Documents\WARC_Downloads
+You will paste this path into the script when prompted.
+
+---
+
+## How to Run the Download Script
+
+1. Open **File Explorer**.
+2. Go to your Toolkit folder (example):  
+   `C:\Users\YourName\Documents\WARC-Preservation-Scripts`
+3. Locate the file:  
+   **`1_Download-WARCs-ByCollection.ps1`**
+4. Right-click the file.
+5. Select **Run with PowerShell**.
+
+A PowerShell window will open.  
+Wait for the first prompt.
+
+---
+
+## What the Script Will Ask You
+
+The script will ask for information one line at a time:
+
+1. **Archive-It username**  
+   - Type your full Archive-It username 
+   - Press **Enter**
+
+2. **Archive-It API key**  
+   - Paste or type your Archive-It password  
+   - Press **Enter**
+
+3. **Collection ID**  
+   - Type only the number (example: `2091`)  
+   - Press **Enter**
+
+4. **Folder path for downloads**  
+   - Copy your chosen folder path from File Explorer  
+   - Right-click inside PowerShell to paste  
+   - Press **Enter**
+
+---
+
+## While the Script Is Running
+
+- You may see messages about contacting Archive-It.
+- Files will begin downloading automatically.
+- The window may show progress or filenames.
+- Do **not** close the window until it stops printing lines.
+
+If you see errors like:
+
+- “Unauthorized”  
+- “Invalid key”  
+- “Collection not found”
+
+Check the information you entered and try again.
+
+---
+
+## When the Script Finishes
+
+1. Open the folder you selected for downloads.  
+2. You should now see several files ending in `.warc.gz`.
+
+Examples:
+
+ARCHIVEIT-XXXX-JOBXXXXX-...warc.gz
+ARCHIVEIT-XXXX-JOBXXXXX-...warc.gz
+
+
+These are the compressed WARC files that will be extracted in **Step 2**.
+
+---
+
+## Continue to Next Step
+
+➡️ **[Step 2 – Extract WARC Files](Step-2-Extract-WARC-Files)**
+
+
