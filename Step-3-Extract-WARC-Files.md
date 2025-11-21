@@ -3,11 +3,6 @@
 <p><strong>Purpose:</strong><br>
 Extract all compressed <code>.warc.gz</code> files in a collection folder into standard <code>.warc</code> files using a Python script. This method works at the <strong>collection level</strong>, avoids temporary <code>.warc.gz.open</code> files, and produces clean output for the next steps in the workflow.</p>
 
-<p style="margin-top: 0.75em;"><em>
-If you encounter errors during extraction or see unexpected <code>.warc.gz.open</code> files in other workflows, see the
-<a href="Troubleshooting-WARC-Extraction">Troubleshooting WARC Extraction</a> page for additional guidance.
-</em></p>
-
 <hr>
 
 <h2>Before You Start</h2>
