@@ -1,84 +1,96 @@
+<h1>Step 3 – Extract WARC Files</h1>
 
-# Step 2 – Extract WARC Files
+<p><strong>Purpose:</strong><br>
+Convert downloaded <code>.warc.gz</code> files into standard <code>.warc</code> files using the script <code>3_Extract-Folder-Warcs.ps1</code>.</p>
 
-**Purpose:**  
-Convert downloaded `.warc.gz` files into standard `.warc` files using the script `2_Extract-Folder-Warcs.ps1`.
+<hr>
 
----
+<h2>Before You Start</h2>
 
-## Before You Start
+<p>Make sure:</p>
 
-Make sure:
+<ul>
+  <li>You completed <strong>Step 1 – Download WARC Files</strong></li>
+  <li>You completed <strong>Step 2 – Verify and Repair WARC Downloads</strong></li>
+  <li>You have a folder that contains <code>.warc.gz</code> files</li>
+</ul>
 
-1. You completed **Step 1 – Download WARC Files**
-2. You have a folder that contains `.warc.gz` files  
-   Example:  
-   `C:\Users\YourName\Documents\WARC_Downloads`
+<p>Example folder:</p>
 
----
+<pre><code>C:\Users\YourName\Documents\WARC_Downloads
+</code></pre>
 
-## Confirming Your Download Folder
+<hr>
 
-1. Open **File Explorer**.
-2. Navigate to your download folder.
-3. Verify the folder contains files ending in `.warc.gz`.
-4. Click in the **address bar** and copy the full path.
+<h2>Confirm Your Download Folder</h2>
 
-You will paste this path into the script.
+<ol>
+  <li>Open <strong>File Explorer</strong>.</li>
+  <li>Navigate to your download folder.</li>
+  <li>Verify it contains files ending in <code>.warc.gz</code>.</li>
+  <li>Click in the <strong>address bar</strong> and copy the full folder path.</li>
+</ol>
 
----
+<p>You will paste this path into the script.</p>
 
-## How to Run the Extract Script
+<hr>
 
-1. Open **File Explorer** again.
-2. Go to your Toolkit folder, for example:  
-   `C:\Users\YourName\Documents\WARC-Preservation-Scripts`
-3. Locate the file:  
-   **`2_Extract-Folder-Warcs.ps1`**
-4. Right-click the file.
-5. Choose **Run with PowerShell**.
+<h2>How to Run the Extract Script</h2>
 
-A PowerShell window will open.
+<ol>
+  <li>Open <strong>File Explorer</strong>.</li>
+  <li>Go to your Toolkit folder (example):<br>
+      <code>C:\Users\YourName\Documents\WARC-Preservation-Scripts</code></li>
+  <li>Find the file:<br>
+      <strong>3_Extract-Folder-Warcs.ps1</strong></li>
+  <li>Right-click the file.</li>
+  <li>Select <strong>Run with PowerShell</strong>.</li>
+</ol>
 
----
+<p>A PowerShell window will open.</p>
 
-## What the Script Will Ask
+<hr>
 
-The script will ask for:
+<h2>What the Script Will Ask</h2>
 
-**“Enter the path to the folder containing your .warc.gz files”**
+<p>You will see a prompt asking for:</p>
 
-Paste the folder path you copied earlier and press **Enter**.
+<p><strong>“Enter the path to the folder containing your .warc.gz files”</strong></p>
 
----
+<p>Paste the folder path you copied earlier and press <strong>Enter</strong>.</p>
 
-## While the Script Is Running
+<hr>
 
-- Each `.warc.gz` file will be opened and extracted.
-- New `.warc` files will appear in the same folder.
-- The original `.warc.gz` files will **not** be deleted.
+<h2>While the Script Is Running</h2>
 
-Do not close the PowerShell window until it finishes.
+<ul>
+  <li>Each <code>.warc.gz</code> file will be extracted into a new <code>.warc</code> file.</li>
+  <li>The new <code>.warc</code> files appear in the same folder.</li>
+  <li>Your original <code>.warc.gz</code> files will <strong>not</strong> be deleted.</li>
+  <li>Do <strong>not</strong> close PowerShell until it finishes.</li>
+</ul>
 
----
+<hr>
 
-## When the Script Finishes
+<h2>When the Script Finishes</h2>
 
-1. Return to your download folder.
-2. You should now see both:
-   - `.warc.gz` files  
-   - `.warc` files  
+<p>Go back to your download folder. You should now see two kinds of files:</p>
 
-Example:
+<ul>
+  <li><code>.warc.gz</code> files (compressed)</li>
+  <li><code>.warc</code> files (extracted)</li>
+</ul>
 
-ARCHIVEIT-XXXX-JOBXXXXX-...warc.gz
-ARCHIVEIT-XXXX-JOBXXXXX-...warc
+<p>Example:</p>
 
+<pre><code>ARCHIVEIT-XXXX-JOBXXXXX-....warc.gz
+ARCHIVEIT-XXXX-JOBXXXXX-....warc
+</code></pre>
 
-Continue with the `.warc` files in **Step 3**.
+<p>Use the new <code>.warc</code> files for the next step.</p>
 
----
+<hr>
 
-## Continue to Next Step
+<h2>Continue to Next Step</h2>
 
-➡️ **[Step 3 – Rename WARC Files](Step-3-Rename-WARC-Files)**
+<p>➡️ <a href="Step-4-Rename-WARC-Files">Step 4 – Rename WARC Files</a></p>
