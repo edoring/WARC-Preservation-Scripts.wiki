@@ -1,8 +1,8 @@
 <h1>Step 3 – Extract WARC Files</h1>
 
 <p><strong>Purpose:</strong><br>
-Use the script <code>3_Extract-Folder-Warcs.ps1</code> to convert downloaded <code>.warc.gz</code> files into regular <code>.warc</code> files. 
-These extracted files are needed for renaming and seed URL analysis in later steps.</p>
+Use the script <code>3_Extract-Folder-Warcs.ps1</code> to extract compressed <code>.warc.gz</code> files into regular <code>.warc</code> files. 
+This step uses the 7-Zip command-line tool and creates an <strong>Extracted</strong> folder next to each original file.</p>
 
 <hr>
 
@@ -14,25 +14,24 @@ These extracted files are needed for renaming and seed URL analysis in later ste
   <li>You completed <strong>Step 1 – Download WARC Files</strong></li>
   <li>You completed <strong>Step 2 – Verify and Repair WARC Downloads</strong></li>
   <li>You have a folder containing <code>.warc.gz</code> files</li>
+  <li>7-Zip is installed at:<br>
+      <code>C:\Program Files\7-Zip\7z.exe</code></li>
 </ul>
 
-<p>Example folder:</p>
-
-<pre><code>C:\Users\YourName\Documents\WARC_Downloads
-</code></pre>
+<p>If 7-Zip is not installed, download it from <a href="https://www.7-zip.org/">https://www.7-zip.org/</a>.</p>
 
 <hr>
 
-<h2>Confirm Your Download Folder</h2>
+<h2>Confirm Your Folder</h2>
 
 <ol>
   <li>Open <strong>File Explorer</strong>.</li>
-  <li>Navigate to your download folder.</li>
-  <li>Check that it contains files ending in <code>.warc.gz</code>.</li>
-  <li>Click once in the <strong>address bar</strong> and copy the full folder path.</li>
+  <li>Navigate to the folder containing your <code>.warc.gz</code> files.</li>
+  <li>Click once in the <strong>address bar</strong>.</li>
+  <li>Copy the full folder path.</li>
 </ol>
 
-<p>You will paste this folder path into the script when prompted.</p>
+<p>You will paste this path into PowerShell when prompted.</p>
 
 <hr>
 
@@ -48,47 +47,77 @@ These extracted files are needed for renaming and seed URL analysis in later ste
   <li>Select <strong>Run with PowerShell</strong>.</li>
 </ol>
 
-<p>A PowerShell window will open and begin asking questions.</p>
+<p>A PowerShell window will open.</p>
 
 <hr>
 
 <h2>What the Script Will Ask</h2>
 
-<p>You will see a prompt that says:</p>
+<ul>
+  <li><strong>Folder path</strong>  
+      – Paste the folder containing your <code>.warc.gz</code> files  
+      – Press <strong>Enter</strong></li>
 
-<p><strong>“Enter the path to the folder containing your .warc.gz files”</strong></p>
+  <li><strong>Include subfolders?</strong> (Y/N)  
+      – Choose <strong>Y</strong> if your WARC files are inside multiple subfolders  
+      – Choose <strong>N</strong> for one folder</li>
 
-<p>Paste the folder path you copied earlier, then press <strong>Enter</strong>.</p>
+  <li><strong>Proceed with extraction?</strong> (Y/N)  
+      – Choose <strong>Y</strong> to begin extracting  
+      – Choosing <strong>N</strong> cancels the process</li>
+</ul>
+
+<hr>
+
+<h2>What the Script Does</h2>
+
+<p>For every <code>.warc.gz</code> file it finds, the script will:</p>
+
+<ul>
+  <li>Create a folder named <strong>Extracted</strong> next to the original file</li>
+  <li>Extract the <code>.warc</code> file into that folder using 7-Zip</li>
+  <li>Keep the original <code>.warc.gz</code> untouched</li>
+  <li>Display success or error messages for each extraction</li>
+</ul>
+
+<p>Example folder structure <strong>before</strong> extraction:</p>
+
+<pre><code>WARC_Downloads\
+  ARCHIVEIT-XXXX....warc.gz
+</code></pre>
+
+<p>Example folder structure <strong>after</strong> extraction:</p>
+
+<pre><code>WARC_Downloads\
+  ARCHIVEIT-XXXX....warc.gz
+  Extracted\
+    ARCHIVEIT-XXXX....warc
+</code></pre>
 
 <hr>
 
 <h2>While the Script Is Running</h2>
 
 <ul>
-  <li>Each <code>.warc.gz</code> file will be extracted into a new <code>.warc</code> file.</li>
-  <li>The new <code>.warc</code> files will appear in the same folder unless the script prompts otherwise.</li>
-  <li>Your original compressed <code>.warc.gz</code> files will <strong>not</strong> be deleted.</li>
-  <li>Do <strong>not</strong> close the PowerShell window until the script finishes.</li>
+  <li>You will see each file listed as it is extracted</li>
+  <li>Success messages appear for each completed file</li>
+  <li>Do <strong>not</strong> close PowerShell until the script finishes all files</li>
 </ul>
 
 <hr>
 
 <h2>When the Script Finishes</h2>
 
-<p>Return to your download folder. You should now see two sets of files:</p>
+<p>Each WARC’s extracted version will be located in an <strong>Extracted</strong> folder next to the original file.</p>
+
+<p>You should now see the following for each WARC:</p>
 
 <ul>
-  <li><code>.warc.gz</code> files (compressed originals)</li>
-  <li><code>.warc</code> files (extracted versions)</li>
+  <li><code>.warc.gz</code>  – original compressed file</li>
+  <li><code>Extracted\*.warc</code> – extracted WARC file</li>
 </ul>
 
-<p>Example:</p>
-
-<pre><code>ARCHIVEIT-XXXX-JOBXXXXX-....warc.gz
-ARCHIVEIT-XXXX-JOBXXXXX-....warc
-</code></pre>
-
-<p>The extracted <code>.warc</code> files will be used for renaming in the next step.</p>
+<p>These extracted <code>.warc</code> files are used in the next step.</p>
 
 <hr>
 
