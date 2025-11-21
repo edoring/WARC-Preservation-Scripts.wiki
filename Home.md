@@ -14,7 +14,6 @@
   <li>Extract compressed WARC files (<code>.warc.gz</code>) into regular <code>.warc</code> files</li>
   <li>Rename WARC files using a clear pattern (AgencyName + Date)</li>
   <li>Identify seed URLs (the original website addresses that were crawled)</li>
-  <li>Create CSV spreadsheets with metadata for preservation</li>
 </ul>
 
 <p>All steps are done by running simple scripts through right-click → <strong>Run with PowerShell</strong>. You do not need to write code.</p>
