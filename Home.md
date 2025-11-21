@@ -1,71 +1,92 @@
-# WARC Preservation Toolkit – Step-by-Step Guide
+<h1>WARC Preservation Toolkit – Step-by-Step Guide</h1>
 
-This documentation explains how to use the WARC Preservation Toolkit to process Archive-It WARC files on a Windows computer.
+<p>This guide explains how to use the WARC Preservation Toolkit to download, verify, extract, rename, and analyze Archive-It WARC files on a Windows computer. No technical experience is required.</p>
 
----
+<hr>
 
-## What This Toolkit Does
+<h2>What This Toolkit Does</h2>
 
-The toolkit helps you:
+<p>The toolkit helps you:</p>
 
-- Download WARC files from an Archive-It collection  
-- Extract compressed WARC files (`.warc.gz`) into standard WARC files (`.warc`)  
-- Rename WARC files using a clear pattern (AgencyName + Date)  
-- Identify seed URLs (the original website addresses that were crawled)  
-- Create spreadsheet files (CSV) with metadata for tracking and preservation  
+<ul>
+  <li>Download WARC files from an Archive-It collection</li>
+  <li>Check that all WARC files downloaded correctly</li>
+  <li>Extract compressed WARC files (<code>.warc.gz</code>) into regular <code>.warc</code> files</li>
+  <li>Rename WARC files using a clear pattern (AgencyName + Date)</li>
+  <li>Identify seed URLs (the original website addresses that were crawled)</li>
+  <li>Create CSV spreadsheets with metadata for preservation</li>
+</ul>
 
-All of this is done using scripts that you run with a **right-click** in Windows. You do **not** need to write or understand code.
+<p>All steps are done by running simple scripts through right-click → <strong>Run with PowerShell</strong>. You do not need to write code.</p>
 
----
+<hr>
 
-## What You Need Before You Start
+<h2>What You Need Before You Begin</h2>
 
-Before using the toolkit, make sure:
+<p>Before using the toolkit, make sure:</p>
 
-1. You have downloaded and extracted the toolkit folder  
-   (Instructions are in the README file under “How to Download the Full Toolkit”).  
+<ul>
+  <li>You downloaded and extracted the full Toolkit folder<br>
+      (instructions are in the repository README)</li>
+  <li>Python is installed on your computer<br>
+      (instructions are also in the README)</li>
+  <li>You can run PowerShell scripts</li>
+  <li>You have:
+    <ul>
+      <li>Your Archive-It username</li>
+      <li>Your Archive-It password or API key (depending on the script)</li>
+      <li>The Archive-It Collection ID you want to work with</li>
+    </ul>
+  </li>
+</ul>
 
-2. Python is installed on your computer  
-   (Instructions are in the README file under “How to Install Python”).  
+<hr>
 
-3. PowerShell can run scripts on your computer  
+<h2>A Note About PowerShell</h2>
 
-4. You have:
-   - Your Archive-It email address  
-   - Your Archive-It API key  
-   - The Archive-It collection ID you want to work with  
+<p>Some steps ask you to choose <strong>Run with PowerShell</strong> from the right-click menu.</p>
 
----
+<p>PowerShell is built into Windows and lets each script prompt you for simple information like:</p>
 
-## A Note About PowerShell
+<ul>
+  <li>Your Archive-It username</li>
+  <li>A folder path</li>
+  <li>The agency name you want to use</li>
+</ul>
 
-Some of these instructions ask you to choose **“Run with PowerShell.”**
+<p>You will only type small pieces of information when prompted. Everything else is automatic.</p>
 
-- PowerShell is a tool built into Windows that lets the scripts do their work.
-- You do **not** need to type commands yourself (unless specifically told to paste a path).
-- You will mainly:
-  - Right-click a script file  
-  - Choose **Run with PowerShell**  
-  - Read the prompts and type answers like email, folder paths, or agency name  
+<hr>
 
----
+<h2>Workflow Steps</h2>
 
-## Steps in the Workflow
+<p>Follow the steps in order for each Archive-It collection:</p>
 
-The process is divided into four main steps, each with its own page:
+<ol>
+  <li><a href="Step-1-Download-WARC-Files">Step 1 – Download WARC Files</a></li>
+  <li><a href="Step-2-Verify-and-Repair-WARC-Downloads">Step 2 – Verify and Repair WARC Downloads</a></li>
+  <li><a href="Step-3-Extract-WARC-Files">Step 3 – Extract WARC Files</a></li>
+  <li><a href="Step-4-Rename-WARC-Files">Step 4 – Rename WARC Files</a></li>
+  <li><a href="Step-5-Identify-Seed-URLs">Step 5 – Identify Seed URLs</a></li>
+</ol>
 
-1. [Step 1 – Download WARC Files](Step-1-Download-WARC-Files)  
-2. [Step 2 – Extract WARC Files](Step-2-Extract-WARC-Files)  
-3. [Step 3 – Rename WARC Files](Step-3-Rename-WARC-Files)  
-4. [Step 4 – Identify Seed URLs](Step-4-Identify-Seed-URLs)  
+<hr>
 
-You should complete the steps in this order.
+<h2>Recommended Order of Use</h2>
 
----
+<ol>
+  <li>Read the README on the main repository page</li>
+  <li>Confirm Python is installed</li>
+  <li>Confirm that PowerShell can run scripts</li>
+  <li>Use the Wiki to complete:
+    <ul>
+      <li>Step 1 – Download WARC Files</li>
+      <li>Step 2 – Verify and Repair Downloads</li>
+      <li>Step 3 – Extract Files</li>
+      <li>Step 4 – Rename Files</li>
+      <li>Step 5 – Identify Seed URLs</li>
+    </ul>
+  </li>
+</ol>
 
-## Recommended Order
-
-1. Read the README on the main repository page  
-2. Confirm Python is installed  
-3. Confirm you can run PowerShell scripts  
-4. Follow Step 1 → Step 2 → Step 3 → Step 4 using this Wiki
+<p>After finishing Step 5, you will have complete metadata for the entire collection. You may repeat this workflow for as many collections as needed.</p>
