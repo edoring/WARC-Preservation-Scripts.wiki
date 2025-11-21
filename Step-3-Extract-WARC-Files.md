@@ -4,6 +4,11 @@
 Use the script <code>3_Extract-Folder-Warcs.ps1</code> to extract compressed <code>.warc.gz</code> files into regular <code>.warc</code> files. 
 This step uses the 7-Zip command-line tool and creates an <strong>Extracted</strong> folder next to each original file.</p>
 
+<p style="margin-top: 0.75em;"><em>
+If you run into issues—such as 7-Zip creating unexpected <code>.warc.gz.open</code> files or failing to extract certain WARCs—you can visit the 
+<a href="Troubleshooting-WARC-Extraction">Troubleshooting WARC Extraction</a> page for guidance and an optional Python fallback method.
+</em></p>
+
 <hr>
 
 <h2>Before You Start</h2>
