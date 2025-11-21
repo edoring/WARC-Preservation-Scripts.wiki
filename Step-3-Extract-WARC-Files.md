@@ -1,12 +1,11 @@
 <h1>Step 3 – Extract WARC Files</h1>
 
 <p><strong>Purpose:</strong><br>
-Use the script <code>3_Extract-Folder-Warcs.ps1</code> to extract compressed <code>.warc.gz</code> files into regular <code>.warc</code> files. 
-This step uses the 7-Zip command-line tool and creates an <strong>Extracted</strong> folder next to each original file.</p>
+Extract all compressed <code>.warc.gz</code> files in a collection folder into standard <code>.warc</code> files using a Python script. This method works at the <strong>collection level</strong>, avoids temporary <code>.warc.gz.open</code> files, and produces clean output for the next steps in the workflow.</p>
 
 <p style="margin-top: 0.75em;"><em>
-If you run into issues—such as 7-Zip creating unexpected <code>.warc.gz.open</code> files or failing to extract certain WARCs—you can visit the 
-<a href="Troubleshooting-WARC-Extraction">Troubleshooting WARC Extraction</a> page for guidance and an optional Python fallback method.
+If you encounter errors during extraction or see unexpected <code>.warc.gz.open</code> files in other workflows, see the
+<a href="Troubleshooting-WARC-Extraction">Troubleshooting WARC Extraction</a> page for additional guidance.
 </em></p>
 
 <hr>
@@ -18,85 +17,105 @@ If you run into issues—such as 7-Zip creating unexpected <code>.warc.gz.open</
 <ul>
   <li>You completed <strong>Step 1 – Download WARC Files</strong></li>
   <li>You completed <strong>Step 2 – Verify and Repair WARC Downloads</strong></li>
-  <li>You have a folder containing <code>.warc.gz</code> files</li>
-  <li>7-Zip is installed at:<br>
-      <code>C:\Program Files\7-Zip\7z.exe</code></li>
+  <li>You have a <strong>collection folder</strong> containing one or more <code>.warc.gz</code> files<br>
+      (for example: <code>C:\WARCs\Collection-2568</code>)</li>
+  <li>Python 3.8 or higher is installed on your computer</li>
+  <li>The script <code>convert_warc_gz.py</code> is available in your toolkit under:<br>
+      <code>python-tools\convert_warc_gz.py</code></li>
 </ul>
 
-<p>If 7-Zip is not installed, download it from <a href="https://www.7-zip.org/">https://www.7-zip.org/</a>.</p>
+<p>To confirm Python is installed, open <strong>PowerShell</strong> and run:</p>
+
+<pre><code>python --version</code></pre>
+
+<p>If you see a version number (for example <code>Python 3.11.2</code>), you are ready to proceed. If not, install Python from:<br>
+<a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a>.</p>
 
 <hr>
 
-<h2>Confirm Your Folder</h2>
+<h2>Locate Your Collection Folder</h2>
+
+<p>Identify the folder where the collection’s <code>.warc.gz</code> files are stored:</p>
 
 <ol>
   <li>Open <strong>File Explorer</strong>.</li>
-  <li>Navigate to the folder containing your <code>.warc.gz</code> files.</li>
-  <li>Click once in the <strong>address bar</strong>.</li>
-  <li>Copy the full folder path.</li>
+  <li>Navigate to the collection folder that contains your <code>.warc.gz</code> files.</li>
+  <li>Click once in the <strong>address bar</strong> at the top.</li>
+  <li>Copy the full folder path, for example:<br>
+      <code>C:\Users\YourName\Desktop\WARCs\Collection-2568</code></li>
 </ol>
 
-<p>You will paste this path into PowerShell when prompted.</p>
+<p>This folder path will be used as the input to the Python script.</p>
 
 <hr>
 
-<h2>How to Run the Extract Script</h2>
+<h2>Open PowerShell in the Toolkit’s Python Tools Folder</h2>
 
 <ol>
   <li>Open <strong>File Explorer</strong>.</li>
-  <li>Go to your Toolkit folder (example):<br>
+  <li>Navigate to your toolkit folder, for example:<br>
       <code>C:\Users\YourName\Documents\WARC-Preservation-Scripts</code></li>
-  <li>Find the file:<br>
-      <strong>3_Extract-Folder-Warcs.ps1</strong></li>
-  <li>Right-click the file.</li>
-  <li>Select <strong>Run with PowerShell</strong>.</li>
+  <li>Open the <strong>python-tools</strong> subfolder.</li>
+  <li>Click the <strong>address bar</strong>, type <code>powershell</code>, and press <strong>Enter</strong>.</li>
 </ol>
 
-<p>A PowerShell window will open.</p>
+<p>PowerShell will open with the current directory set to:</p>
+
+<pre><code>...WARC-Preservation-Scripts\python-tools</code></pre>
 
 <hr>
 
-<h2>What the Script Will Ask</h2>
+<h2>Run the Extraction for the Entire Collection</h2>
+
+<p>You will now run the script once for the entire collection folder. In the PowerShell window, enter:</p>
+
+<pre><code>python convert_warc_gz.py "C:\path\to\CollectionFolder" -o "C:\path\to\CollectionFolder\Extracted"</code></pre>
+
+<p>Replace the paths with your actual collection folder. For example:</p>
+
+<pre><code>python convert_warc_gz.py "C:\Users\YourName\Desktop\WARCs\Collection-2568" -o "C:\Users\YourName\Desktop\WARCs\Collection-2568\Extracted"</code></pre>
+
+<p>This command will:</p>
 
 <ul>
-  <li><strong>Folder path</strong>  
-      – Paste the folder containing your <code>.warc.gz</code> files  
-      – Press <strong>Enter</strong></li>
-
-  <li><strong>Include subfolders?</strong> (Y/N)  
-      – Choose <strong>Y</strong> if your WARC files are inside multiple subfolders  
-      – Choose <strong>N</strong> for one folder</li>
-
-  <li><strong>Proceed with extraction?</strong> (Y/N)  
-      – Choose <strong>Y</strong> to begin extracting  
-      – Choosing <strong>N</strong> cancels the process</li>
+  <li>Scan the collection folder for all files ending in <code>.warc.gz</code></li>
+  <li>Decompress each file into a corresponding <code>.warc</code> file</li>
+  <li>Place all extracted <code>.warc</code> files into the <strong>Extracted</strong> subfolder inside that collection</li>
+  <li>Leave the original <code>.warc.gz</code> files unchanged</li>
 </ul>
 
 <hr>
 
 <h2>What the Script Does</h2>
 
-<p>For every <code>.warc.gz</code> file it finds, the script will:</p>
+<p>At the collection level, the script:</p>
 
 <ul>
-  <li>Create a folder named <strong>Extracted</strong> next to the original file</li>
-  <li>Extract the <code>.warc</code> file into that folder using 7-Zip</li>
-  <li>Keep the original <code>.warc.gz</code> untouched</li>
-  <li>Display success or error messages for each extraction</li>
+  <li>Iterates over every <code>.warc.gz</code> file in the specified folder</li>
+  <li>Opens each compressed file using Python’s GZIP library</li>
+  <li>Streams its contents into a new <code>.warc</code> file in the <strong>Extracted</strong> folder</li>
+  <li>Does not create temporary <code>.warc.gz.open</code> files</li>
+  <li>Does not modify or delete the original <code>.warc.gz</code> files</li>
 </ul>
 
 <p>Example folder structure <strong>before</strong> extraction:</p>
 
-<pre><code>WARC_Downloads\
-  ARCHIVEIT-XXXX....warc.gz
+<pre><code>Collection-2568\
+  ARCHIVEIT-2568-20110428-00001.warc.gz
+  ARCHIVEIT-2568-20130418-00001.warc.gz
+  ARCHIVEIT-2568-20250107-00001.warc.gz
 </code></pre>
 
 <p>Example folder structure <strong>after</strong> extraction:</p>
 
-<pre><code>WARC_Downloads\
-  ARCHIVEIT-XXXX....warc.gz
+<pre><code>Collection-2568\
+  ARCHIVEIT-2568-20110428-00001.warc.gz
+  ARCHIVEIT-2568-20130418-00001.warc.gz
+  ARCHIVEIT-2568-20250107-00001.warc.gz
   Extracted\
-    ARCHIVEIT-XXXX....warc
+    ARCHIVEIT-2568-20110428-00001.warc
+    ARCHIVEIT-2568-20130418-00001.warc
+    ARCHIVEIT-2568-20250107-00001.warc
 </code></pre>
 
 <hr>
@@ -104,25 +123,37 @@ If you run into issues—such as 7-Zip creating unexpected <code>.warc.gz.open</
 <h2>While the Script Is Running</h2>
 
 <ul>
-  <li>You will see each file listed as it is extracted</li>
-  <li>Success messages appear for each completed file</li>
-  <li>Do <strong>not</strong> close PowerShell until the script finishes all files</li>
+  <li>PowerShell will display which files are currently being processed.</li>
+  <li>Each successful extraction will be reported in the console.</li>
+  <li>Any errors (for example, corrupted or unreadable files) will also be displayed.</li>
+  <li>Do <strong>not</strong> close the PowerShell window until the script has finished processing all files.</li>
 </ul>
 
 <hr>
 
 <h2>When the Script Finishes</h2>
 
-<p>Each WARC’s extracted version will be located in an <strong>Extracted</strong> folder next to the original file.</p>
-
-<p>You should now see the following for each WARC:</p>
+<p>For each collection, you should now have:</p>
 
 <ul>
-  <li><code>.warc.gz</code>  – original compressed file</li>
-  <li><code>Extracted\*.warc</code> – extracted WARC file</li>
+  <li>A collection folder containing the original <code>.warc.gz</code> files</li>
+  <li>An <strong>Extracted</strong> subfolder containing the corresponding <code>.warc</code> files</li>
 </ul>
 
-<p>These extracted <code>.warc</code> files are used in the next step.</p>
+<p>These extracted <code>.warc</code> files are used in the next step of the workflow.</p>
+
+<hr>
+
+<h2>Optional: Legacy 7-Zip Extraction Script</h2>
+
+<p>If you are working in an environment where Python is not available, or if your institution prefers a 7-Zip–based workflow, a legacy PowerShell script is still included:</p>
+
+<ul>
+  <li>Script name: <code>3_Extract-Folder-Warcs.ps1</code></li>
+  <li>Location: toolkit root directory</li>
+</ul>
+
+<p>That script uses 7-Zip to extract <code>.warc.gz</code> files at the folder level. However, the <strong>Python method described above is the recommended default</strong> for collection-level processing.</p>
 
 <hr>
 
