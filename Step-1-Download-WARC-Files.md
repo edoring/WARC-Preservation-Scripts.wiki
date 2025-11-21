@@ -1,117 +1,126 @@
-# Step 1 – Download WARC Files
+<h1>Step 1 – Download WARC Files</h1>
 
-**Purpose:**  
-Use the script `1_Download-WARCs-ByCollection.ps1` to download WARC files from a selected Archive-It collection. No technical experience is required.
+<p><strong>Purpose:</strong><br>
+Use the script <code>1_Download-WARCs-ByCollection.ps1</code> to download WARC files from an Archive-It collection. 
+This step collects all the <code>.warc.gz</code> files for your chosen collection. No technical experience is required.</p>
 
----
+<hr>
 
-## Before You Start
+<h2>Before You Start</h2>
 
-You will need:
+<p>You will need:</p>
 
-1. Your **Archive-It email**
-2. Your **Archive-It API key**
-3. The **Archive-It collection ID** (a number)
-4. A folder where the downloaded WARC files will be saved  
-   - Example: `C:\Users\YourName\Documents\WARC_Downloads`
+<ul>
+  <li>Your <strong>Archive-It username</strong></li>
+  <li>Your <strong>Archive-It password</strong></li>
+  <li>The <strong>Archive-It Collection ID</strong> (a number)</li>
+  <li>A folder where the downloaded WARC files will be saved</li>
+</ul>
 
-If this folder does not exist, create it before beginning:
+<p>If you don’t have a downloads folder yet, create one:</p>
 
-- Open File Explorer  
-- Navigate to Documents  
-- Right-click → **New > Folder**  
-- Name it: `WARC_Downloads`
+<ul>
+  <li>Open File Explorer</li>
+  <li>Go to your <strong>Webcrawl Tools</strong> folder (or any folder you prefer)</li>
+  <li>Right-click → <strong>New &gt; Folder</strong></li>
+  <li>Name it: <code>WARCs</code></li>
+</ul>
 
----
+<p>Example folder path:</p>
 
-## Understanding Folder Paths
+<pre><code>C:\Users\YourName\Documents\WARC_Downloads
+</code></pre>
 
-A folder “path” is the full location of a folder on your computer.
+<hr>
 
-Example: C:\Users\YourName\Documents\WARC_Downloads
+<h2>Understanding Folder Paths</h2>
 
-To copy a folder path:
+<p>A folder “path” tells the script exactly where to save your downloaded files.</p>
 
-1. Open the folder in File Explorer  
-2. Click once in the address bar at the top  
-3. Copy the highlighted text
+<p>To copy a folder path:</p>
 
-You will paste this path into the script when prompted.
+<ol>
+  <li>Open the folder in File Explorer</li>
+  <li>Click once in the address bar at the top</li>
+  <li>The full path will highlight</li>
+  <li>Copy the highlighted text</li>
+</ol>
 
----
+<p>You will paste this path into PowerShell when asked.</p>
 
-## How to Run the Download Script
+<hr>
 
-1. Open **File Explorer**.
-2. Go to your Toolkit folder (example):  
-   `C:\Users\YourName\Documents\WARC-Preservation-Scripts`
-3. Locate the file:  
-   **`1_Download-WARCs-ByCollection.ps1`**
-4. Right-click the file.
-5. Select **Run with PowerShell**.
+<h2>How to Run the Download Script</h2>
 
-A PowerShell window will open.  
-Wait for the first prompt.
+<ol>
+  <li>Open <strong>File Explorer</strong>.</li>
+  <li>Go to your Toolkit folder (example):<br>
+      <code>C:\Users\YourName\Documents\WARC-Preservation-Scripts</code></li>
+  <li>Find the file:<br>
+      <strong>1_Download-WARCs-ByCollection.ps1</strong></li>
+  <li>Right-click the file.</li>
+  <li>Select <strong>Run with PowerShell</strong>.</li>
+</ol>
 
----
+<p>A PowerShell window will open and the script will begin asking questions.</p>
 
-## What the Script Will Ask You
+<hr>
 
-The script will ask for information one line at a time:
+<h2>What the Script Will Ask You</h2>
 
-1. **Archive-It username**  
-   - Type your full Archive-It username 
-   - Press **Enter**
+<p>You will be prompted for the following:</p>
 
-2. **Archive-It API key**  
-   - Paste or type your Archive-It password  
-   - Press **Enter**
+<ol>
+  <li><strong>Archive-It username</strong><br>
+      Type it in and press <strong>Enter</strong>.</li>
+  <li><strong>Archive-It password</strong><br>
+      Type or paste it in (it will be hidden) and press <strong>Enter</strong>.</li>
+  <li><strong>Collection ID</strong><br>
+      Only type the number (example: <code>2091</code>) and press <strong>Enter</strong>.</li>
+  <li><strong>Folder path for downloads</strong><br>
+      Paste the folder path you copied earlier and press <strong>Enter</strong>.</li>
+</ol>
 
-3. **Collection ID**  
-   - Type only the number (example: `2091`)  
-   - Press **Enter**
+<hr>
 
-4. **Folder path for downloads**  
-   - Copy your chosen folder path from File Explorer  
-   - Right-click inside PowerShell to paste  
-   - Press **Enter**
+<h2>While the Script Is Running</h2>
 
----
+<ul>
+  <li>You may see messages about contacting Archive-It</li>
+  <li>WARC files will begin downloading automatically</li>
+  <li>Filenames may appear as they download</li>
+  <li>Do <strong>not</strong> close PowerShell until the script finishes completely</li>
+</ul>
 
-## While the Script Is Running
+<p>If you see messages such as:</p>
 
-- You may see messages about contacting Archive-It.
-- Files will begin downloading automatically.
-- The window may show progress or filenames.
-- Do **not** close the window until it stops printing lines.
+<ul>
+  <li>“Unauthorized”</li>
+  <li>“Invalid password”</li>
+  <li>“Collection not found”</li>
+</ul>
 
-If you see errors like:
+<p>Check your information and try again.</p>
 
-- “Unauthorized”  
-- “Invalid key”  
-- “Collection not found”
+<hr>
 
-Check the information you entered and try again.
+<h2>When the Script Finishes</h2>
 
----
+<ol>
+  <li>Open the folder you selected for downloads.</li>
+  <li>You should now see several files ending in <code>.warc.gz</code>.</li>
+</ol>
 
-## When the Script Finishes
+<p>Example:</p>
 
-1. Open the folder you selected for downloads.  
-2. You should now see several files ending in `.warc.gz`.
-
-Examples:
-
+<pre><code>ARCHIVEIT-XXXX-JOBXXXXX-...warc.gz
 ARCHIVEIT-XXXX-JOBXXXXX-...warc.gz
-ARCHIVEIT-XXXX-JOBXXXXX-...warc.gz
+</code></pre>
 
+<p>These compressed files will be checked, extracted, and renamed in the following steps.</p>
 
-These are the compressed WARC files that will be extracted in **Step 2**.
+<hr>
 
----
+<h2>Continue to Next Step</h2>
 
-## Continue to Next Step
-
-➡️ **[Step 2 – Extract WARC Files](Step-2-Extract-WARC-Files)**
-
-
+<p>➡️ <a href="Step-2-Verify-and-Repair-WARC-Downloads">Step 2 – Verify and Repair WARC Downloads</a></p>
