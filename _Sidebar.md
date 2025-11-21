@@ -9,7 +9,6 @@
 [Step 2 – Verify & Repair Downloads](Step-2-Verify-and-Repair-WARC-Downloads)
 
 [Step 3 – Extract WARC Files](Step-3-Extract-WARC-Files)  
-&nbsp;&nbsp;&nbsp;&nbsp;• [Troubleshooting WARC Extraction](Troubleshooting-WARC-Extraction)
 
 [Step 4 – Rename WARC Files](Step-4-Rename-WARC-Files)
 
