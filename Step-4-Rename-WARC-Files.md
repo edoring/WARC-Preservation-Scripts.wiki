@@ -1,39 +1,63 @@
 <h1>Step 4 – Rename WARC Files</h1>
 
 <p><strong>Purpose:</strong><br>
-Use the script <code>4_Rename_WARCs.ps1</code> to rename WARC files using a clear naming pattern and create a CSV file with metadata about the changes.</p>
+Use the script <code>4_Rename-WARCs.ps1</code> to create clean, consistent filenames for your WARC files. 
+This script uses a Python tool in the background to extract crawl dates and produce new copies of each file in a folder named <code>renamed</code>.</p>
 
 <hr>
 
 <h2>Before You Start</h2>
 
-<p>Make sure:</p>
+<p>You should have:</p>
 
 <ul>
-  <li>You completed <strong>Step 3 – Extract WARC Files</strong></li>
-  <li>You have a folder containing extracted <code>.warc</code> files</li>
-  <li>You chose an <strong>agency name</strong> for the filenames</li>
+  <li>Completed <strong>Step 3 – Extract WARC Files</strong></li>
+  <li>A folder containing <code>.warc</code> or <code>.warc.gz</code> files</li>
+  <li>An agency name you want to use in the filenames (for example: <code>ODL</code>)</li>
 </ul>
 
 <p>Example folder:</p>
 
-<pre><code>C:\Users\YourName\Documents\WARC_Downloads
+<pre><code>D:\Webcrawl Tools\WARC-Preservation-Scripts\WARCs\Collection-2568\Extracted
 </code></pre>
 
 <hr>
 
-<h2>How to Run the Script</h2>
+<h2>What This Step Does</h2>
+
+<p>The renaming tool:</p>
+
+<ul>
+  <li>Reads each WARC or WARC.GZ file</li>
+  <li>Extracts a date from the filename or the WARC header</li>
+  <li>Creates a new filename in the format:<br>
+      <code>AGENCY_YYYYMMDD.warc</code></li>
+  <li>Cuts no corners – it makes <strong>copies</strong> rather than modifying your originals</li>
+  <li>Creates a folder named <strong>renamed</strong> inside your WARC folder</li>
+  <li>Creates a CSV spreadsheet documenting:
+    <ul>
+      <li>Original filename</li>
+      <li>New filename</li>
+      <li>Date extracted</li>
+      <li>How the date was found</li>
+      <li>Full original path</li>
+      <li>Full renamed path</li>
+    </ul>
+  </li>
+</ul>
+
+<hr>
+
+<h2>How to Run the Rename Script</h2>
 
 <ol>
   <li>Open <strong>File Explorer</strong>.</li>
-  <li>Navigate to your <code>.warc</code> folder.</li>
-  <li>Copy the full folder path from the address bar.</li>
-  <li>Open a new File Explorer window.</li>
-  <li>Go to your Toolkit directory (example):<br>
-      <code>C:\Users\YourName\Documents\WARC-Preservation-Scripts</code></li>
-  <li>Find:<br>
-      <strong>4_Rename_WARCs.ps1</strong></li>
-  <li>Right-click → <strong>Run with PowerShell</strong></li>
+  <li>Go to your Toolkit folder, for example:<br>
+      <code>D:\Webcrawl Tools\WARC-Preservation-Scripts</code></li>
+  <li>Find the script:<br>
+      <strong>4_Rename-WARCs.ps1</strong></li>
+  <li>Right-click it.</li>
+  <li>Select <strong>Run with PowerShell</strong>.</li>
 </ol>
 
 <p>A PowerShell window will open.</p>
@@ -42,41 +66,53 @@ Use the script <code>4_Rename_WARCs.ps1</code> to rename WARC files using a clea
 
 <h2>What the Script Will Ask</h2>
 
+<p>You will be prompted for:</p>
+
 <ul>
-  <li><strong>The folder containing your WARC files</strong>  
-      Paste the path and press <strong>Enter</strong></li>
-  <li><strong>Agency name</strong> (example: <code>ODL</code>)  
-      Type the name exactly as you want it to appear</li>
+  <li>The folder that contains your WARC files</li>
+  <li>The agency name to use in the new filenames</li>
 </ul>
+
+<p>Paste the folder path into PowerShell when asked.</p>
 
 <hr>
 
 <h2>While the Script Is Running</h2>
 
 <ul>
-  <li>The script reads each WARC file</li>
-  <li>Extracts the crawl date</li>
-  <li>Creates renamed versions using your agency name</li>
-  <li>Writes metadata to a CSV file</li>
+  <li>Each WARC file will be scanned for a date</li>
+  <li>If the script cannot find a date, the file is skipped</li>
+  <li>New copies of the files are added to the <strong>renamed</strong> folder</li>
+  <li>A CSV metadata file is created as the script runs</li>
 </ul>
 
-<p>A new folder named <strong>renamed</strong> will be created inside your WARC folder.</p>
+<p>You will see messages such as:</p>
+
+<pre><code>Copying:
+  ARCHIVEIT-16335-JOB12345...warc.gz
+→ ODL_20210331.warc.gz
+</code></pre>
 
 <hr>
 
 <h2>When the Script Finishes</h2>
 
+<p>Inside your WARC folder, you will now see:</p>
+
 <ul>
-  <li>Open your WARC folder</li>
-  <li>Open the <strong>renamed</strong> subfolder</li>
-  <li>You should see files like:
-    <ul>
-      <li><code>ODL_20110428.warc</code></li>
-      <li><code>ODL_20130418.warc</code></li>
-    </ul>
-  </li>
-  <li>Find the CSV metadata file and open it in Excel if needed</li>
+  <li>A new folder named <strong>renamed</strong></li>
+  <li>A CSV file inside that folder, named like:<br>
+      <code>ODL_warc_renames.csv</code></li>
 </ul>
+
+<p>Example renamed files:</p>
+
+<pre><code>ODL_20110428.warc
+ODL_20130418.warc
+ODL_20250107.warc
+</code></pre>
+
+<p>You will use these renamed files in the next step.</p>
 
 <hr>
 
