@@ -9,6 +9,7 @@
 [Step 2 – Verify & Repair Downloads](Step-2-Verify-and-Repair-WARC-Downloads)
 
 [Step 3 – Extract WARC Files](Step-3-Extract-WARC-Files)  
+&nbsp;&nbsp;&nbsp;&nbsp;• [Legacy 7-Zip Extraction](Step-3-Legacy-7zip-Extraction)
 
 [Step 4 – Rename WARC Files](Step-4-Rename-WARC-Files)
 
