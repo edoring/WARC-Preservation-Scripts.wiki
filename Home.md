@@ -88,4 +88,4 @@
   </li>
 </ol>
 
-<p>After finishing Step 5, you will have complete metadata for the entire collection. You may repeat this workflow for as many collections as needed.</p>
+<p>After finishing Step 5, you may repeat this workflow for as many collections as needed.</p>
