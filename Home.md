@@ -125,4 +125,3 @@ for archivists working with large-scale web captures.</p>
 <hr>
 
 <p><em>Created and maintained by Elizabeth Doring<br>
-Oklahoma Department of Libraries</em></p>
