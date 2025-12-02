@@ -125,3 +125,16 @@ for archivists working with large-scale web captures.</p>
 <hr>
 
 <p><em>Created and maintained by Elizabeth Doring<br>
+
+---
+
+## Transparency Statement: AI in Toolkit Development
+
+AI tools were incorporated during the development of this project to assist with:
+
+- Generating and refining PowerShell and Python script logic  
+- Drafting and structuring user documentation  
+- Ensuring instructions are clear for users with minimal technical experience  
+
+All AI-generated material was manually reviewed, edited, and tested to ensure accuracy and reliability.
+
